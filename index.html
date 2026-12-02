@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCloud Kitchen – Đặt gộp nhiều quán, 1 lần phí ship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z"/>
+            <path d="M10 13h4"/>
+            <path d="M12 11v4"/>
+          </svg>
+        </span>
+        <span>SmartCloud <em>Kitchen</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-item active">Trang chủ</a>
+        <a href="menu.html" class="nav-item">Đặt món</a>
+        <a href="locker.html" class="nav-item">Tủ IoT</a>
+        <a href="partner.html" class="nav-item">Đối tác B2B</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="menu.html" class="btn-cart-link" title="Xem giỏ hàng gộp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </a>
+        <div id="headerAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">Cụm Bếp Trung Tâm Đà Nẵng • Hải Châu &amp; Ngũ Hành Sơn</div>
+          <h1 class="hero-heading">
+            Đặt gộp nhiều quán — <span>1 lần phí ship</span>
+          </h1>
+          <p class="hero-copy">
+            Thưởng thức cùng lúc Cơm Tấm, Mì Cay Seoul, Gà Rán Giòn và Trà Sữa Mây trong một đơn hàng duy nhất. Món nóng giữ nhiệt 60°C, giao tận nơi dưới 25 phút với đồng giá ship chỉ 15.000đ.
+          </p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn-primary">Đặt món gộp ngay</a>
+            <a href="partner.html" class="btn btn-navy">Thuê bếp kinh doanh B2B</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase-card">
+          <div class="showcase-top">
+            <span class="showcase-badge">ĐƠN GỘP TIÊU BIỂU</span>
+            <span>Khoang B-01 + B-04 + B-09</span>
+          </div>
+          <div class="showcase-order-rows">
+            <div class="showcase-row">
+              <span>1× Cơm Tấm Sườn Bì Chả</span>
+              <strong>45.000đ</strong>
+            </div>
+            <div class="showcase-row">
+              <span>1× Mì Cay Hải Sản Cấp 2</span>
+              <strong>55.000đ</strong>
+            </div>
+            <div class="showcase-row">
+              <span>2× Trà Sữa Ô Long Kem Cheese</span>
+              <strong>68.000đ</strong>
+            </div>
+          </div>
+          <div class="showcase-foot">
+            <div>
+              <div style="font-size: 0.82rem; color: #94a3b8;">Phí giao hàng 3 quán</div>
+              <strong>Chỉ 15.000đ</strong>
+            </div>
+            <span class="showcase-savings">Tiết kiệm 39.000đ ship</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-block">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2>Thương hiệu ẩm thực nổi bật trong cụm bếp</h2>
+            <p>Cùng chế biến tại một trạm bếp chuẩn VSATTP — đóng gói đồng bộ, giao chung một chuyến.</p>
+          </div>
+          <a href="menu.html" class="view-all-link">Xem toàn bộ thực đơn →</a>
+        </div>
+        <div class="brand-grid" id="homeBrandGrid"></div>
+      </div>
+    </section>
+
+    <section class="benefits-band">
+      <div class="container benefits-grid">
+        <article class="benefit-card">
+          <div class="benefit-icon icon-orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Giao siêu tốc dưới 25 phút</h3>
+          <p>Các gian bếp chế biến đồng bộ theo lộ trình tài xế, đặt món nhiều quán vẫn nhận đủ trong một lượt giao.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <path d="M4 10h16"/>
+              <path d="M4 16h16"/>
+              <path d="M12 2v20"/>
+            </svg>
+          </div>
+          <h3>Tủ giữ nhiệt 60°C &amp; khử khuẩn UV</h3>
+          <p>Món nóng giữ chuẩn 60°C, trà sữa giữ lạnh 4°C trong tủ IoT Smart Locker. Tài xế quét QR lấy hàng trong 30 giây.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon icon-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <path d="M3.27 6.96 12 12.01l8.73-5.05"/>
+              <path d="M12 22.08V12"/>
+            </svg>
+          </div>
+          <h3>Vận hành bếp chuẩn trong 48 giờ</h3>
+          <p>Dành cho đối tác F&amp;B: khoang bếp 12–18 m² sẵn hút mùi, PCCC, phần mềm AI gom đơn đa sàn và nguồn nguyên liệu giá sỉ.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartCloud Kitchen</strong> • Hệ sinh thái Bếp Đám Mây Thông Minh Đà Nẵng</div>
+      <div class="footer-links">
+        <a href="menu.html">Đặt món</a>
+        <a href="locker.html">Theo dõi Tủ IoT</a>
+        <a href="partner.html">Hợp tác thuê bếp</a>
+        <a href="account.html">Tài khoản</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

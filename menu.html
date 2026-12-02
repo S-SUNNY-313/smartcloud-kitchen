@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt món đa thương hiệu – SmartCloud Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="menu">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z"/>
+            <path d="M10 13h4"/>
+            <path d="M12 11v4"/>
+          </svg>
+        </span>
+        <span>SmartCloud <em>Kitchen</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-item">Trang chủ</a>
+        <a href="menu.html" class="nav-item active">Đặt món</a>
+        <a href="locker.html" class="nav-item">Tủ IoT</a>
+        <a href="partner.html" class="nav-item">Đối tác B2B</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="menu.html" class="btn-cart-link" title="Giỏ hàng hiện tại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </a>
+        <div id="headerAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head-bar">
+      <div class="container page-head-flex">
+        <div>
+          <span class="page-kicker">Trạm bếp trung tâm Đà Nẵng</span>
+          <h1 class="page-title">Thực đơn Đặt Gộp Đa Thương Hiệu</h1>
+          <p class="page-subtitle">Chọn món từ nhiều quán ăn khác nhau trong cùng một giỏ hàng — đồng giá phí ship chỉ 15.000đ.</p>
+        </div>
+        <button type="button" class="btn-combo-preset" id="quickComboBtn">
+          ⚡ Chọn nhanh Combo Gợi Ý 3 Quán
+        </button>
+      </div>
+    </div>
+
+    <section class="page-block">
+      <div class="container menu-layout">
+        <div>
+          <div class="menu-controls">
+            <div class="menu-search-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="search" id="menuSearchInput" placeholder="Tìm cơm tấm, mì cay, gà rán, trà sữa...">
+              </div>
+            </div>
+            <div class="filter-tabs" id="brandFilterTabs"></div>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <aside class="cart-panel" aria-label="Giỏ hàng gộp">
+          <div class="cart-panel-head">
+            <h2>Giỏ hàng của bạn</h2>
+            <span class="brand-count-pill" id="cartBrandCount">0 quán</span>
+          </div>
+
+          <div class="bundle-hint" id="cartBundleHint">
+            Chọn món từ 2–4 quán khác nhau để gộp chung 1 giỏ hàng và 1 lần phí ship.
+          </div>
+
+          <div class="cart-grouped-list" id="cartGroupedList"></div>
+
+          <div class="cart-fields">
+            <div class="field-group">
+              <label for="deliveryAddressInput">Địa chỉ giao hàng tại Đà Nẵng</label>
+              <input type="text" id="deliveryAddressInput" placeholder="Ví dụ: 470 Trần Đại Nghĩa, Ngũ Hành Sơn" value="470 Trần Đại Nghĩa, Ngũ Hành Sơn, Đà Nẵng">
+            </div>
+            <div class="field-group">
+              <label for="orderNoteInput">Ghi chú cho bếp / tài xế</label>
+              <input type="text" id="orderNoteInput" placeholder="Ví dụ: Ít đá, lấy thêm đũa muỗng...">
+            </div>
+          </div>
+
+          <div class="cart-totals">
+            <div class="total-line">
+              <span>Tạm tính món ăn</span>
+              <strong id="cartSubtotal">0đ</strong>
+            </div>
+            <div class="total-line">
+              <span>Phí ship nếu đặt tách quán</span>
+              <span class="strike" id="cartOldShip">0đ</span>
+            </div>
+            <div class="total-line">
+              <span>Phí giao hàng SmartCloud</span>
+              <strong class="text-emerald" id="cartUnifiedShip">0đ</strong>
+            </div>
+            <div class="savings-callout" id="cartSavingsBanner">
+              Phí giao hàng đồng giá 15.000đ cho tối đa 4 quán cùng đơn
+            </div>
+            <div class="grand-total">
+              <span>Tổng thanh toán</span>
+              <strong id="cartTotal">0đ</strong>
+            </div>
+          </div>
+
+          <div class="cart-btn-stack">
+            <button type="button" class="btn btn-primary btn-block" id="checkoutBtn" disabled>
+              Xác nhận đặt hàng &amp; Theo dõi Tủ IoT
+            </button>
+            <button type="button" class="btn btn-outline btn-block" id="clearCartBtn">
+              Xóa giỏ hàng
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartCloud Kitchen</strong> • Hệ sinh thái Bếp Đám Mây Thông Minh Đà Nẵng</div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="locker.html">Theo dõi Tủ IoT</a>
+        <a href="partner.html">Hợp tác thuê bếp</a>
+        <a href="account.html">Tài khoản</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

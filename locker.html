@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tủ Giao Nhận IoT Smart Locker – SmartCloud Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="locker">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z"/>
+            <path d="M10 13h4"/>
+            <path d="M12 11v4"/>
+          </svg>
+        </span>
+        <span>SmartCloud <em>Kitchen</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-item">Trang chủ</a>
+        <a href="menu.html" class="nav-item">Đặt món</a>
+        <a href="locker.html" class="nav-item active">Tủ IoT</a>
+        <a href="partner.html" class="nav-item">Đối tác B2B</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="menu.html" class="btn-cart-link" title="Quay lại đặt món">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </a>
+        <div id="headerAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head-bar">
+      <div class="container page-head-flex">
+        <div>
+          <span class="page-kicker">Theo dõi đơn hàng &amp; IoT Smart Locker</span>
+          <h1 class="page-title">Tủ Giữ Nhiệt Giao Nhận Tự Động</h1>
+          <p class="page-subtitle">Theo dõi tiến độ bếp chế biến theo thời gian thực và mô phỏng tài xế quét QR nhận hàng trong 30 giây.</p>
+        </div>
+        <select id="lockerOrderSelect" class="order-select" aria-label="Chọn đơn hàng theo dõi"></select>
+      </div>
+    </div>
+
+    <section class="page-block">
+      <div class="container">
+        <div class="stepper-card">
+          <div class="stepper-top">
+            <div>
+              <h2 id="lockerOrderCode">Đơn #SCK-0000</h2>
+              <p id="lockerOrderMeta">Đang tải thông tin đơn hàng...</p>
+            </div>
+            <a href="menu.html" class="btn btn-outline">+ Đặt thêm đơn mới</a>
+          </div>
+
+          <div class="order-stepper" id="orderStepper">
+            <div class="step-item" data-step="1">
+              <span class="step-num">1</span>
+              <span>Đã nhận đơn</span>
+            </div>
+            <div class="step-item" data-step="2">
+              <span class="step-num">2</span>
+              <span>Bếp đang chế biến</span>
+            </div>
+            <div class="step-item" data-step="3">
+              <span class="step-num">3</span>
+              <span>Đã đặt vào tủ giữ nhiệt 60°C</span>
+            </div>
+            <div class="step-item" data-step="4">
+              <span class="step-num">4</span>
+              <span>Sẵn sàng lấy</span>
+            </div>
+          </div>
+
+          <div class="locker-items-summary" id="lockerItemsSummary"></div>
+        </div>
+
+        <div class="locker-cabinet-panel">
+          <div class="locker-grid-layout">
+            <div class="rack-box">
+              <div class="rack-head">
+                <div>
+                  <h3>Hệ thống Tủ Thông Minh Sảnh A</h3>
+                  <span>Cảm biến giữ nhiệt 60°C / ngăn mát 4°C • Đèn khử khuẩn UV-C tự động</span>
+                </div>
+                <span class="rack-status-pill" id="lockerRackStatus">Đang đồng bộ...</span>
+              </div>
+
+              <div class="locker-slots-grid" id="lockerSlotsGrid">
+                <div class="locker-slot" data-slot="H-01">
+                  <div class="slot-top">
+                    <span class="slot-id">H-01</span>
+                    <span class="slot-temp temp-hot">60°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn nóng 60°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+                <div class="locker-slot" data-slot="H-02">
+                  <div class="slot-top">
+                    <span class="slot-id">H-02</span>
+                    <span class="slot-temp temp-hot">60°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn nóng 60°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+                <div class="locker-slot" data-slot="H-03">
+                  <div class="slot-top">
+                    <span class="slot-id">H-03</span>
+                    <span class="slot-temp temp-hot">60°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn nóng 60°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+                <div class="locker-slot" data-slot="C-01">
+                  <div class="slot-top">
+                    <span class="slot-id">C-01</span>
+                    <span class="slot-temp temp-cold">4°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn mát 4°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+                <div class="locker-slot" data-slot="C-02">
+                  <div class="slot-top">
+                    <span class="slot-id">C-02</span>
+                    <span class="slot-temp temp-cold">4°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn mát 4°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+                <div class="locker-slot" data-slot="C-03">
+                  <div class="slot-top">
+                    <span class="slot-id">C-03</span>
+                    <span class="slot-temp temp-cold">4°C • UV</span>
+                  </div>
+                  <div class="slot-body">Ngăn mát 4°C (Trống)</div>
+                  <div class="slot-foot">UV-C Khử khuẩn • Sẵn sàng</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-panel">
+              <div class="qr-panel-top">
+                <span class="qr-label">MÃ QR / OTP TÀI XẾ</span>
+                <span class="otp-badge">OTP: <strong id="lockerOtpCode">000000</strong></span>
+              </div>
+
+              <div class="qr-frame" id="qrFrame">
+                <canvas id="qrCanvas" width="210" height="210"></canvas>
+                <div class="qr-laser" aria-hidden="true"></div>
+              </div>
+
+              <div>
+                <div class="countdown-row">
+                  <span>Hiệu lực mở tủ không chạm</span>
+                  <strong class="countdown-value" id="countdownValue">30s</strong>
+                </div>
+                <div class="countdown-track">
+                  <div class="countdown-fill" id="countdownFill"></div>
+                </div>
+              </div>
+
+              <div class="pickup-notice hidden" id="pickupNotice"></div>
+
+              <div class="qr-actions">
+                <button type="button" class="btn btn-emerald btn-block" id="scanQrBtn" disabled>
+                  Đang chuẩn bị món vào tủ...
+                </button>
+                <button type="button" class="btn btn-ghost-dark btn-block" id="replayLockerBtn">
+                  Chạy lại quy trình từ đầu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartCloud Kitchen</strong> • Hệ sinh thái Bếp Đám Mây Thông Minh Đà Nẵng</div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="menu.html">Đặt món</a>
+        <a href="partner.html">Hợp tác thuê bếp</a>
+        <a href="account.html">Tài khoản</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

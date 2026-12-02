@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập &amp; Đăng ký – SmartCloud Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z"/>
+            <path d="M10 13h4"/>
+            <path d="M12 11v4"/>
+          </svg>
+        </span>
+        <span>SmartCloud <em>Kitchen</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-item">Trang chủ</a>
+        <a href="menu.html" class="nav-item">Đặt món</a>
+        <a href="locker.html" class="nav-item">Tủ IoT</a>
+        <a href="partner.html" class="nav-item">Đối tác B2B</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="menu.html" class="btn-cart-link" title="Xem giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </a>
+        <div id="headerAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page-wrap">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <span class="page-kicker">Thành viên SmartCloud Kitchen</span>
+        <h1 style="margin: 4px 0 6px; font-size: 1.55rem;">Tài khoản Khách hàng</h1>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">Lưu lịch sử đơn gộp, tích điểm đổi mã giảm phí ship và theo dõi tủ IoT.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" data-auth-tab="login">Đăng nhập</button>
+        <button type="button" class="auth-tab-btn" data-auth-tab="register">Đăng ký mới</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field-group">
+          <label for="loginIdentifier">Email hoặc Số điện thoại</label>
+          <input type="text" id="loginIdentifier" placeholder="demo@smartcloudkitchen.vn" required>
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Đăng nhập tài khoản</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <div class="field-group">
+          <label for="regName">Họ và tên</label>
+          <input type="text" id="regName" placeholder="Nguyễn Văn An" required>
+        </div>
+        <div class="field-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="an.nguyen@gmail.com" required>
+        </div>
+        <div class="field-group">
+          <label for="regPhone">Số điện thoại</label>
+          <input type="tel" id="regPhone" placeholder="0905 xxx xxx" required>
+        </div>
+        <div class="field-group">
+          <label for="regAddress">Địa chỉ giao hàng mặc định</label>
+          <input type="text" id="regAddress" placeholder="Hải Châu hoặc Ngũ Hành Sơn, Đà Nẵng">
+        </div>
+        <div class="field-group">
+          <label for="regPassword">Mật khẩu (tối thiểu 4 ký tự)</label>
+          <input type="password" id="regPassword" placeholder="Tạo mật khẩu" required>
+        </div>
+        <button type="submit" class="btn btn-navy btn-block">Tạo tài khoản &amp; Nhận 100 điểm</button>
+      </form>
+
+      <div class="demo-login-box">
+        <button type="button" class="btn btn-emerald btn-block" id="demoLoginBtn">
+          ⚡ Đăng nhập nhanh (Tài khoản Demo)
+        </button>
+        <span class="demo-login-note">
+          Vào ngay tài khoản <strong>Nguyễn Minh Anh</strong> (Thành viên Vàng • 480 điểm) mà không cần nhập mật khẩu.
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartCloud Kitchen</strong> • Hệ sinh thái Bếp Đám Mây Thông Minh Đà Nẵng</div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="menu.html">Đặt món</a>
+        <a href="locker.html">Theo dõi Tủ IoT</a>
+        <a href="partner.html">Hợp tác thuê bếp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

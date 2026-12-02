@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đối tác B2B &amp; Thuê Bếp Mô-đun – SmartCloud Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="partner">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z"/>
+            <path d="M10 13h4"/>
+            <path d="M12 11v4"/>
+          </svg>
+        </span>
+        <span>SmartCloud <em>Kitchen</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-item">Trang chủ</a>
+        <a href="menu.html" class="nav-item">Đặt món</a>
+        <a href="locker.html" class="nav-item">Tủ IoT</a>
+        <a href="partner.html" class="nav-item active">Đối tác B2B</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="menu.html" class="btn-cart-link" title="Xem giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </a>
+        <div id="headerAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="partner-hero">
+      <div class="container partner-hero-grid">
+        <div>
+          <span class="hero-pill" style="background: rgba(234,88,12,0.22); border-color: rgba(251,146,60,0.45); color: #fed7aa;">Giải pháp mở rộng chi nhánh F&amp;B tại Đà Nẵng</span>
+          <h1>Thuê bếp mô-đun chuẩn VSATTP — Mở bán trong 48 giờ</h1>
+          <p>Khoang bếp độc lập 12–18 m² trang bị sẵn hút mùi công nghiệp, bẫy mỡ, PCCC, điện 3 pha, phần mềm AI gom đơn đa sàn (KDS) và tủ giao nhận IoT không chờ đợi.</p>
+          <a href="#partnerConsultForm" class="btn btn-primary">Đăng ký tham quan bếp mẫu</a>
+        </div>
+        <div class="partner-stats-card">
+          <div class="partner-stat-row">
+            <span>Tiết kiệm vốn đầu tư ban đầu</span>
+            <strong>-70% CAPEX</strong>
+          </div>
+          <div class="partner-stat-row">
+            <span>Giảm sai sót điều phối đơn đa sàn</span>
+            <strong>-90% lỗi đơn</strong>
+          </div>
+          <div class="partner-stat-row">
+            <span>Mua chung nguyên liệu &amp; bao bì</span>
+            <strong>-18% giá vốn</strong>
+          </div>
+          <div class="partner-stat-row">
+            <span>Thời gian triển khai mở quán</span>
+            <strong>48 giờ</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-block">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2>Bảng giá gói thuê khoang bếp mô-đun theo tháng</h2>
+            <p>Chi phí trọn gói minh bạch, đã bao gồm phần mềm AI OMS/KDS và quyền sử dụng sảnh tủ IoT Smart Locker.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <span class="pricing-tag">Khởi nghiệp tinh gọn</span>
+            <h3>Gói Starter • 12 m²</h3>
+            <p style="margin:0; color: var(--text-muted); font-size: 0.9rem;">Phù hợp quầy đồ uống, bánh ngọt, ăn vặt hoặc món chế biến nhanh.</p>
+            <div class="pricing-price">7.500.000đ <small>/ tháng</small></div>
+            <ul class="pricing-list">
+              <li>Khoang bếp 12 m² sẵn điện nước IoT &amp; PCCC</li>
+              <li>Phần mềm AI KDS gom đơn 4 sàn trên 1 màn hình</li>
+              <li>Tích hợp bán chéo trên Web đặt gộp đa quán</li>
+              <li>Hỗ trợ thủ tục chứng nhận VSATTP chuẩn hóa</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block" data-select-plan="Gói Starter 12m² (7.5tr/tháng)">Chọn gói Starter</button>
+          </article>
+
+          <article class="pricing-card featured">
+            <span class="pricing-tag">Phổ biến nhất</span>
+            <h3>Gói Growth • 15 m²</h3>
+            <p style="margin:0; color: var(--text-muted); font-size: 0.9rem;">Tối ưu cho quán cơm, bún mì, gà rán với công suất 150–300 đơn/ngày.</p>
+            <div class="pricing-price">9.800.000đ <small>/ tháng</small></div>
+            <ul class="pricing-list">
+              <li>Khoang bếp 15 m² kèm chụp hút mùi công nghiệp &amp; điện 3 pha</li>
+              <li>Full AI OMS/KDS + tự động in tem nhãn theo ETA tài xế</li>
+              <li>Ưu tiên ngăn tủ giữ nhiệt IoT 60°C &amp; kho lạnh chung</li>
+              <li>Tham gia chuỗi mua sỉ nguyên liệu giảm 15–20% COGS</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-select-plan="Gói Growth 15m² (9.8tr/tháng)">Chọn gói Growth</button>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pricing-tag">Chuỗi thương hiệu</span>
+            <h3>Gói Flagship • 18 m²</h3>
+            <p style="margin:0; color: var(--text-muted); font-size: 0.9rem;">Dành cho thương hiệu F&amp;B mở rộng vùng giao hàng hoặc vận hành đa nhãn hàng.</p>
+            <div class="pricing-price">12.500.000đ <small>/ tháng</small></div>
+            <ul class="pricing-list">
+              <li>Khoang bếp góc 18 m² + 02 tủ mát/đông lưu trữ riêng</li>
+              <li>Quản lý đồng thời tối đa 3 thương hiệu ảo trong 1 khoang</li>
+              <li>Dashboard AI phân tích giờ cao điểm &amp; món bán chạy</li>
+              <li>Tặng gói chụp ảnh menu &amp; đẩy banner đặt gộp hàng tháng</li>
+            </ul>
+            <button type="button" class="btn btn-navy btn-block" data-select-plan="Gói Flagship 18m² (12.5tr/tháng)">Chọn gói Flagship</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-block" style="padding-top: 6px;">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2>Mô phỏng màn hình AI gom đơn đa sàn (Unified KDS)</h2>
+            <p>Toàn bộ đơn hàng từ ShopeeFood, GrabFood, BeFood và Web đặt gộp đổ về 1 màn hình cảm ứng duy nhất tại bếp.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="kdsSimulateBtn">+ Giả lập đơn mới đổ về</button>
+        </div>
+
+        <div class="kds-simulator-panel">
+          <div class="kds-toolbar">
+            <div class="kds-filter-group" id="kdsFilterBtns">
+              <button type="button" class="kds-filter-btn active" data-kds-filter="all">
+                Tất cả (<span id="kdsCountAll">0</span>)
+              </button>
+              <button type="button" class="kds-filter-btn" data-kds-filter="pending">
+                Chờ nhận (<span id="kdsCountPending">0</span>)
+              </button>
+              <button type="button" class="kds-filter-btn" data-kds-filter="cooking">
+                Đang nấu (<span id="kdsCountCooking">0</span>)
+              </button>
+              <button type="button" class="kds-filter-btn" data-kds-filter="ready">
+                Hoàn tất (<span id="kdsCountReady">0</span>)
+              </button>
+            </div>
+            <div style="font-size: 0.86rem; color: #94a3b8;">
+              Trạm Hải Châu • Đồng bộ API thời gian thực
+            </div>
+          </div>
+
+          <div class="kds-board-grid" id="kdsOrdersBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-block" style="padding-top: 6px;">
+      <div class="container">
+        <div class="consult-card">
+          <div>
+            <span class="page-kicker">Tư vấn thuê bếp 1-1</span>
+            <h2 style="margin: 4px 0 10px; font-size: 1.5rem;">Đăng ký tham quan &amp; nhận báo giá chi tiết</h2>
+            <p style="margin: 0 0 16px; color: var(--text-secondary);">Đội ngũ vận hành SmartCloud Kitchen Đà Nẵng sẽ sắp xếp lịch xem trực tiếp khoang bếp trống tại quận Hải Châu hoặc Ngũ Hành Sơn và tính toán dự trù chi phí mở bán trong 48 giờ.</p>
+            <div style="display: grid; gap: 8px; font-size: 0.92rem; color: var(--text-secondary);">
+              <div>📍 Trạm 1: 128 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</div>
+              <div>📍 Trạm 2: 470 Trần Đại Nghĩa, Ngũ Hành Sơn, Đà Nẵng</div>
+              <div>📞 Hotline B2B: <strong>1900 6868 (Nhánh 2)</strong></div>
+            </div>
+          </div>
+
+          <div>
+            <form id="partnerConsultForm" class="consult-form-grid">
+              <div class="field-group">
+                <label for="partnerBrandInput">Tên thương hiệu / Quán ăn</label>
+                <input type="text" id="partnerBrandInput" placeholder="Ví dụ: Bún Thịt Nướng Cô Ba" required>
+              </div>
+              <div class="field-group">
+                <label for="partnerOwnerInput">Họ tên người liên hệ</label>
+                <input type="text" id="partnerOwnerInput" placeholder="Ví dụ: Trần Văn Hùng" required>
+              </div>
+              <div class="field-group">
+                <label for="partnerPhoneInput">Số điện thoại / Zalo</label>
+                <input type="tel" id="partnerPhoneInput" placeholder="0905 xxx xxx" required>
+              </div>
+              <div class="field-group">
+                <label for="partnerPlanSelect">Gói thuê bếp quan tâm</label>
+                <select id="partnerPlanSelect">
+                  <option value="Gói Starter 12m² (7.5tr/tháng)">Gói Starter 12m² (7.5tr/tháng)</option>
+                  <option value="Gói Growth 15m² (9.8tr/tháng)" selected>Gói Growth 15m² (9.8tr/tháng)</option>
+                  <option value="Gói Flagship 18m² (12.5tr/tháng)">Gói Flagship 18m² (12.5tr/tháng)</option>
+                </select>
+              </div>
+              <div class="field-group consult-full">
+                <label for="partnerNoteInput">Dòng món dự kiến &amp; nhu cầu thiết bị</label>
+                <textarea id="partnerNoteInput" rows="2" placeholder="Ví dụ: Bán cơm trưa văn phòng & đồ uống, cần bếp á 2 họng và tủ đông..."></textarea>
+              </div>
+              <div class="consult-full">
+                <button type="submit" class="btn btn-primary btn-block">Gửi đăng ký tư vấn thuê bếp</button>
+              </div>
+            </form>
+            <div class="partner-success-box hidden" id="partnerSuccessBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartCloud Kitchen</strong> • Hệ sinh thái Bếp Đám Mây Thông Minh Đà Nẵng</div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="menu.html">Đặt món</a>
+        <a href="locker.html">Theo dõi Tủ IoT</a>
+        <a href="account.html">Tài khoản</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>
